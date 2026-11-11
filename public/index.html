@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Évangélisation</title>
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/logo.webp" as="image" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn hidden" id="back" aria-label="Retour">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <a class="brand" href="/" aria-label="Accueil"><picture><source srcset="/logo.webp" type="image/webp"><img src="/logo.png" alt="JPGD" width="78" height="50"></picture></a>
+    <div class="top-right">
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Changer de mode d'affichage"></button>
+      <a class="icon-btn" href="/admin" aria-label="Espace évangélistes" title="Espace évangélistes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+      </a>
+    </div>
+  </header>
+  <div class="page-head"><h1 id="title"></h1><p id="subtitle"></p></div>
+
+  <main class="wrap">
+    <!-- 1. Liste des activités -->
+    <section id="v-list">
+      <div id="activities"></div>
+    </section>
+
+    <!-- 1b. Code d'accès de l'activité -->
+    <section id="v-code" class="hidden">
+      <img class="cover full hidden" id="c-act-photo" alt="">
+      <h2 id="c-act-title" hidden></h2>
+      <form id="code-form" novalidate>
+        <div class="field">
+          <label for="code">Code d'accès</label>
+          <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="Ex. : COJEP2026"
+                 style="text-align:center;font-size:1.2rem;letter-spacing:2px;text-transform:uppercase">
+        </div>
+        <button class="btn block" id="code-btn">Valider</button>
+      </form>
+    </section>
+
+    <!-- 2. Formulaire -->
+    <section id="v-form" class="hidden">
+      <img class="cover full hidden" id="f-act-photo" alt="">
+      <p class="muted small" id="f-act-meta" style="margin:0 0 16px"></p>
+      <h2 id="f-act-title" hidden></h2>
+      <p id="consigne-fiche" hidden></p>
+
+      <form id="form" autocomplete="off" novalidate>
+        <div class="grid-2 collapse">
+          <div class="field">
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" required maxlength="80" autocapitalize="words">
+          </div>
+          <div class="field">
+            <label for="prenom">Prénom</label>
+            <input id="prenom" name="prenom" required maxlength="80" autocapitalize="words">
+          </div>
+        </div>
+        <div class="field">
+          <label for="telephone">Téléphone</label>
+          <input id="telephone" name="telephone" type="tel" inputmode="tel" maxlength="40" placeholder="0812345678">
+        </div>
+        <div class="field">
+          <label for="adresse">Adresse</label>
+          <input id="adresse" name="adresse" maxlength="250">
+        </div>
+
+        <!-- Uniquement pour les activités d'évangélisation -->
+        <div id="bloc-decision">
+          <div class="field">
+            <label>A reçu Jésus ?</label>
+            <div class="chips" id="c-recu"></div>
+          </div>
+          <div class="field">
+            <label>Renouvellement d'engagement ?</label>
+            <div class="chips" id="c-renouv"></div>
+          </div>
+        </div>
+
+        <button class="btn block" id="submit" type="submit" style="margin-top:8px">Enregistrer</button>
+      </form>
+    </section>
+
+    <!-- 3. Confirmation -->
+    <section id="v-done" class="hidden" style="text-align:center">
+      <div class="success-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h2>Enregistré</h2>
+      <p class="muted" id="done-msg"></p>
+      <span id="done-count" hidden>0</span>
+      <div class="stack" style="margin-top:20px">
+        <button class="btn block" id="again">Enregistrer une autre personne</button>
+        <button class="btn block secondary" id="to-list">Retour aux activités</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/common.js"></script>
+  <script src="/public.js"></script>
+</body>
+</html>

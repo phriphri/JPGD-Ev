@@ -1,0 +1,16 @@
+# Données réelles (personnes évangélisées, photos) : ne jamais les versionner
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Dépendances, journaux, secrets éventuels
+node_modules/
+npm-debug.log*
+*.log
+.env
+
+# Fichiers système / éditeur
+.DS_Store
+Thumbs.db
+.vscode/

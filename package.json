@@ -1,0 +1,16 @@
+{
+  "name": "suivi-evangelisation",
+  "version": "1.0.0",
+  "description": "Application web de suivi des âmes pour l'évangélisation",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
