@@ -1,0 +1,2 @@
+# Les scripts du serveur Linux doivent garder des fins de ligne LF (sinon « bad interpreter »)
+*.sh text eol=lf

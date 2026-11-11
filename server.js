@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
+// En production derrière un proxy HTTPS (Caddy), HOST=127.0.0.1 : l'application n'est joignable qu'en interne
+const HOST = process.env.HOST || undefined;
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'evangelisation.db');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const SESSION_DAYS = 30;
@@ -955,7 +957,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, HOST, () => {
   console.log(`\n  Suivi Évangélisation démarré`);
   console.log(`     Version publique   : http://localhost:${PORT}/`);
   console.log(`     Espace gestionnaire: http://localhost:${PORT}/admin`);
